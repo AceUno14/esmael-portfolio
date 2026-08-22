@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const projects = [
+  { title: "Placeholder Project One", tag: "Web", desc: "One-line placeholder description of this project." },
+  { title: "Placeholder Project Two", tag: "Tool", desc: "One-line placeholder description of this project." },
+  { title: "Placeholder Project Three", tag: "Writing", desc: "One-line placeholder description of this project." },
+];
+---
+<Layout title="Projects">
+  <section class="projects-hero container">
+    <p class="eyebrow">Selected work</p>
+    <h1>Projects</h1>
+  </section>
+
+  <section class="projects-grid container">
+    {projects.map((p) => (
+      <a href="#" class="project-card">
+        <span class="project-tag">{p.tag}</span>
+        <h2>{p.title}</h2>
+        <p>{p.desc}</p>
+        <span class="project-arrow">→</span>
+      </a>
+    ))}
+  </section>
+</Layout>
+
+<style>
+  .projects-hero {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-lg);
+  }
+
+  .projects-hero h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    margin-top: 0.5rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    gap: 0;
+    padding-bottom: var(--space-xl);
+    border-top: 1px solid rgba(10,10,10,0.1);
+  }
+
+  .project-card {
+    position: relative;
+    display: block;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(10,10,10,0.1);
+    transition: padding-left 0.15s ease;
+  }
+
+  .project-card:hover {
+    padding-left: 1rem;
+  }
+
+  .project-card:hover h2 {
+    color: var(--red);
+  }
+
+  .project-tag {
+    font-family: 'Khand', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8rem;
+    color: rgba(10,10,10,0.5);
+  }
+
+  .project-card h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-top: 0.5rem;
+    transition: color 0.15s ease;
+  }
+
+  .project-card p {
+    margin-top: 0.5rem;
+    max-width: 50ch;
+    color: rgba(10,10,10,0.7);
+  }
+
+  .project-arrow {
+    position: absolute;
+    right: 0;
+    top: 2.5rem;
+    font-size: 1.5rem;
+    color: var(--red);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .project-card:hover .project-arrow {
+    opacity: 1;
+  }
+</style>

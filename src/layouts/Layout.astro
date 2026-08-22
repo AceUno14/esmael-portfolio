@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Esmael Tuma — personal site and weekly newsletter." } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400&f[]=khand@700&display=swap" rel="stylesheet">
+  <meta name="description" content={description} />
+  <title>{title} · Esmael Tuma</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">ESMAEL TUMA</a>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Esmael Tuma. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="mailto:hello@example.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    border-bottom: 1px solid rgba(10,10,10,0.1);
+    z-index: 10;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .logo {
+    font-family: 'Khand', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    font-size: 1.15rem;
+  }
+
+  .nav {
+    display: flex;
+    gap: 2rem;
+    font-family: 'Khand', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.95rem;
+  }
+
+  .nav a {
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav a:hover {
+    color: var(--red);
+  }
+
+  .site-footer {
+    border-top: 1px solid rgba(10,10,10,0.1);
+    margin-top: var(--space-xl);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 0;
+    font-size: 0.85rem;
+    color: rgba(10,10,10,0.6);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--red);
+  }
+
+  @media (max-width: 640px) {
+    .header-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    .footer-inner { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+  }
+</style>

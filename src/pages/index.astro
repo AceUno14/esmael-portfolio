@@ -1,17 +1,189 @@
 ---
+import Layout from '../layouts/Layout.astro';
 
+const projects = [
+  { title: "Placeholder Project One", tag: "Web" },
+  { title: "Placeholder Project Two", tag: "Tool" },
+  { title: "Placeholder Project Three", tag: "Writing" },
+];
 ---
+<Layout title="Home">
+  <section class="hero container">
+    <p class="eyebrow">Personal site</p>
+    <h1 class="hero-title">Placeholder headline goes here</h1>
+    <p class="hero-sub">
+      Placeholder subheading. A sentence or two about who Esmael is and what he does — swap this out with your real intro later.
+    </p>
+    <div class="hero-actions">
+      <a href="/about" class="btn">About Me</a>
+      <a href="/projects" class="btn btn-outline">See Projects</a>
+    </div>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <section class="about-preview container">
+    <div class="about-preview-grid">
+      <div class="about-photo">Photo</div>
+      <div class="about-copy">
+        <p class="eyebrow">About</p>
+        <h2>A short line about who I am</h2>
+        <p>
+          Placeholder paragraph. Replace this with two or three sentences on your background, focus, and what you're working on right now. Keep it tight — the full story lives on the About page.
+        </p>
+        <a href="/about" class="text-link">Read the full story →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-preview container">
+    <div class="projects-preview-header">
+      <p class="eyebrow">Selected work</p>
+      <h2>Recent projects</h2>
+    </div>
+    <div class="projects-preview-grid">
+      {projects.map((p) => (
+        <a href="/projects" class="preview-card">
+          <span class="preview-tag">{p.tag}</span>
+          <h3>{p.title}</h3>
+        </a>
+      ))}
+    </div>
+    <a href="/projects" class="text-link">View all projects →</a>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+    margin-top: 0.5rem;
+    max-width: 18ch;
+    letter-spacing: 0;
+  }
+
+  .hero-sub {
+    max-width: 46ch;
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: rgba(10,10,10,0.7);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.25rem;
+    flex-wrap: wrap;
+  }
+
+  .about-preview {
+    padding: var(--space-xl) var(--space-md);
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+  }
+
+  .about-preview-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .about-photo {
+    aspect-ratio: 3 / 4;
+    background: rgba(10,10,10,0.04);
+    border: 1px solid rgba(10,10,10,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(10,10,10,0.35);
+    font-family: 'Khand', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+  }
+
+  .about-copy h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-top: 0.5rem;
+    max-width: 20ch;
+  }
+
+  .about-copy p:not(.eyebrow) {
+    margin-top: 1.25rem;
+    max-width: 55ch;
+    color: rgba(10,10,10,0.75);
+  }
+
+  .text-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: 'Khand', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 2px;
+  }
+
+  .text-link:hover {
+    color: var(--red);
+  }
+
+  .projects-preview {
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .projects-preview-header h2 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-top: 0.5rem;
+  }
+
+  .projects-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(10,10,10,0.1);
+    margin-top: 2rem;
+    border: 1px solid rgba(10,10,10,0.1);
+  }
+
+  .preview-card {
+    background: var(--white);
+    padding: 2rem 1.5rem;
+    transition: background 0.15s ease;
+  }
+
+  .preview-card:hover {
+    background: rgba(10,10,10,0.02);
+  }
+
+  .preview-card:hover h3 {
+    color: var(--red);
+  }
+
+  .preview-tag {
+    font-family: 'Khand', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    color: rgba(10,10,10,0.45);
+  }
+
+  .preview-card h3 {
+    font-size: 1.3rem;
+    margin-top: 0.75rem;
+    transition: color 0.15s ease;
+  }
+
+  @media (max-width: 720px) {
+    .about-preview-grid { grid-template-columns: 1fr; }
+    .about-photo { max-width: 180px; }
+    .projects-preview-grid { grid-template-columns: 1fr; }
+  }
+</style>
