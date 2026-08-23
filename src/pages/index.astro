@@ -22,7 +22,7 @@ const projects = [
 
   <section class="about-preview container">
     <div class="about-preview-grid">
-      <div class="about-photo">Photo</div>
+      <img src="/images/profile.jpg" alt="Esmael Tuma" class="about-photo" />
       <div class="about-copy">
         <p class="eyebrow">About</p>
         <h2>A short line about who I am</h2>
@@ -92,20 +92,17 @@ const projects = [
   }
 
   .about-photo {
+    width: 100%;
     aspect-ratio: 3 / 4;
-    background: rgba(10,10,10,0.04);
+    object-fit: cover;
     border: 1px solid rgba(10,10,10,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(10,10,10,0.35);
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.85rem;
+    filter: grayscale(100%);
+    transition: filter 0.25s ease;
   }
 
+  .about-photo:hover {
+    filter: grayscale(0%);
+  }
   .about-copy h2 {
     font-size: clamp(1.75rem, 3.5vw, 2.5rem);
     margin-top: 0.5rem;
