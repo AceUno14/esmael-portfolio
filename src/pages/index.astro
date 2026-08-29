@@ -2,185 +2,275 @@
 import Layout from '../layouts/Layout.astro';
 
 const projects = [
-  { title: "Placeholder Project One", tag: "Web" },
-  { title: "Placeholder Project Two", tag: "Tool" },
-  { title: "Placeholder Project Three", tag: "Writing" },
+  {
+    title: 'Resume Reviewer',
+    type: 'AI product · Featured project',
+    image: '/images/resume-reviewer.png',
+    alt: 'Resume Reviewer upload interface and analysis dashboard',
+    description: 'A focused web product that turns an uploaded résumé and optional job description into structured, actionable feedback.',
+    contribution: 'Product planning, interface design, document parsing, AI integration, privacy-minded handling, and automated quality checks.',
+    detail: ['Next.js', 'TypeScript', 'Groq', 'Playwright'],
+    featured: true,
+  },
+  {
+    title: 'The Lifeline Brew',
+    type: 'Pre-launch business website',
+    image: '/images/lifeline-brew.png',
+    alt: 'The Lifeline Brew café website homepage',
+    description: 'A warm, responsive digital home for a real neighborhood coffee shop preparing to open in September.',
+    contribution: 'Brand direction, content structure, responsive interface, menu, story, gallery, location, and contact experience.',
+    detail: ['Astro', 'Responsive UI', 'Brand direction', 'Netlify'],
+    href: 'https://the-lifeline-brew.netlify.app/',
+  },
+  {
+    title: 'VidPortal',
+    type: 'Full-stack product platform',
+    image: '/images/vidportal.png',
+    alt: 'VidPortal secure login interface',
+    description: 'A video-production client portal for intake, file collection, review, timestamped feedback, approvals, and delivery.',
+    contribution: 'Role-based workflow design, dashboard architecture, authentication foundation, data modeling, and project operations.',
+    detail: ['Next.js', 'React', 'Prisma', 'PostgreSQL'],
+  },
+];
+
+const process = [
+  ['01', 'Clarify', 'Define the audience, the real problem, and the outcome the product needs to create.'],
+  ['02', 'Plan', 'Shape the content, screens, data, and practical milestones before implementation begins.'],
+  ['03', 'Build', 'Use AI as a development collaborator while keeping product and design decisions intentional.'],
+  ['04', 'Verify', 'Test the details with types, linting, automated checks, responsive review, and production builds.'],
+  ['05', 'Deliver', 'Version the work, publish through GitHub and Netlify, then improve it from feedback.'],
+];
+
+const toolGroups = [
+  ['AI-assisted development', 'Codex, Claude Code'],
+  ['Frontend', 'HTML, CSS, JavaScript, TypeScript, React, Next.js, Astro, Tailwind CSS'],
+  ['Product & data', 'APIs, Zod, Prisma, PostgreSQL'],
+  ['Workflow & delivery', 'VS Code, Git, GitHub, Netlify'],
+  ['Quality', 'Playwright, Vitest, ESLint, TypeScript checks'],
 ];
 ---
-<Layout title="Home">
-  <section class="hero container">
-    <p class="eyebrow">Freelance Vibe Coder</p>
-    <h1 class="hero-title">Your Idea, Shipped in Days Not Months</h1>
-    <p class="hero-sub">
-      I use AI-assisted development to build real, working websites and tools — fast, without cutting corners on quality.
-    </p>
-    <div class="hero-actions">
-      <a href="/about" class="btn">About Me</a>
-      <a href="/projects" class="btn btn-outline">See Projects</a>
+
+<Layout>
+  <div id="top"></div>
+
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">AI-assisted web developer</p>
+      <h1 id="hero-title">Esmael<br /><em>Tuma.</em></h1>
+      <p class="hero-summary">I build thoughtful websites and useful digital products—combining clear product thinking, modern development tools, and a quality-first approach.</p>
+      <div class="hero-actions">
+        <a class="button" href="#work">View selected work <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Based in</dt><dd>Parañaque, Philippines</dd></div>
+        <div><dt>Open to</dt><dd>Junior roles & freelance projects</dd></div>
+      </dl>
+    </div>
+    <div class="hero-portrait">
+      <img src="/images/profile.jpg" alt="Portrait of Esmael Tuma" width="800" height="800" />
+      <div class="portrait-caption"><span>Current focus</span><strong>Building dependable web experiences</strong></div>
     </div>
   </section>
 
-  <section class="about-preview container">
-    <div class="about-preview-grid">
-      <img src="/images/profile.jpg" alt="Esmael Tuma" class="about-photo" />
-      <div class="about-copy">
-        <p class="eyebrow">About</p>
-        <h2>A short line about who I am</h2>
-        <p>
-          Placeholder paragraph. Replace this with two or three sentences on your background, focus, and what you're working on right now. Keep it tight — the full story lives on the About page.
-        </p>
-        <a href="/about" class="text-link">Read the full story →</a>
+  <section class="capability-index" aria-label="Core capabilities">
+    <div class="container capability-grid">
+      <div><span>01</span><strong>Product thinking</strong><small>From idea to clear scope</small></div>
+      <div><span>02</span><strong>Web development</strong><small>Responsive, maintainable builds</small></div>
+      <div><span>03</span><strong>AI workflow</strong><small>Faster work with human judgment</small></div>
+      <div><span>04</span><strong>Quality & delivery</strong><small>Tested, versioned, deployed</small></div>
+    </div>
+  </section>
+
+  <section class="section work container" id="work" aria-labelledby="work-title">
+    <header class="section-heading">
+      <div><p class="eyebrow">Selected work</p><h2 id="work-title">Projects with a purpose.</h2></div>
+      <p>These projects show how I translate an open-ended idea into a structured, usable product—from the first plan through testing and deployment.</p>
+    </header>
+
+    <div class="project-grid">
+      {projects.map((project) => (
+        <article class:list={['project-card', { featured: project.featured }]}>
+          <div class="project-visual"><img src={project.image} alt={project.alt} loading="lazy" /></div>
+          <div class="project-copy">
+            <p class="project-type">{project.type}</p>
+            <h3>{project.title}</h3>
+            <p class="project-description">{project.description}</p>
+            <p class="project-contribution"><strong>My work</strong>{project.contribution}</p>
+            <ul class="tag-list" aria-label={`${project.title} tools`}>{project.detail.map((item) => <li>{item}</li>)}</ul>
+            {project.href ? <a class="project-link" href={project.href} target="_blank" rel="noreferrer">Visit live website <span aria-hidden="true">↗</span></a> : <span class="project-state">Private product build</span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section services" aria-labelledby="services-title">
+    <div class="container services-grid">
+      <div class="services-intro">
+        <p class="eyebrow">What I can contribute</p>
+        <h2 id="services-title">Practical digital work, handled end to end.</h2>
+        <p>I’m most useful where an idea needs both structure and execution. I can help define what to build, create the interface, connect the technology, and prepare it for release.</p>
+      </div>
+      <div class="service-list">
+        <article><h3>Professional websites</h3><p>Portfolios, landing pages, and small-business websites designed to communicate clearly and perform across screens.</p></article>
+        <article><h3>Focused web tools</h3><p>Useful applications that turn a repetitive, manual, or confusing task into a more straightforward digital workflow.</p></article>
+        <article><h3>Product foundations</h3><p>Dashboards and portals with thoughtful user flows, structured data, secure foundations, and room to evolve.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="projects-preview container">
-    <div class="projects-preview-header">
-      <p class="eyebrow">Selected work</p>
-      <h2>Recent projects</h2>
+  <section class="section process container" id="process" aria-labelledby="process-title">
+    <header class="section-heading">
+      <div><p class="eyebrow">How I work</p><h2 id="process-title">A clear path from idea to release.</h2></div>
+      <p>AI accelerates the work. A disciplined process keeps the outcome relevant, understandable, and dependable.</p>
+    </header>
+    <ol class="process-list">{process.map(([number, title, copy]) => <li><span>{number}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+  </section>
+
+  <section class="section toolkit" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="container toolkit-grid">
+      <div><p class="eyebrow">Toolkit</p><h2 id="toolkit-title">A modern setup for building and shipping.</h2><p>Tools I have used across real projects, grouped by the role they play in my workflow.</p></div>
+      <dl class="tool-list">{toolGroups.map(([name, tools]) => <div><dt>{name}</dt><dd>{tools}</dd></div>)}</dl>
     </div>
-    <div class="projects-preview-grid">
-      {projects.map((p) => (
-        <a href="/projects" class="preview-card">
-          <span class="preview-tag">{p.tag}</span>
-          <h3>{p.title}</h3>
-        </a>
-      ))}
+  </section>
+
+  <section class="section background container" id="background" aria-labelledby="background-title">
+    <div class="background-grid">
+      <div class="about-copy">
+        <p class="eyebrow">About me</p>
+        <h2 id="background-title">A quality mindset shaped beyond software.</h2>
+        <p>I’m an engineering technology graduate and working professional building toward a career in AI-assisted web development.</p>
+        <p>My background in inspection and healthcare operations taught me to follow procedures, notice details, document clearly, and communicate with people under real constraints. That same mindset shapes how I build software: define the target, inspect the result, and do not call it finished until it works.</p>
+        <button class="button secondary print-hide" type="button" id="print-resume">Print or save résumé <span aria-hidden="true">↗</span></button>
+      </div>
+      <ol class="timeline">
+        <li><time>Jun 2024 — Present</time><h3>Healthcare Representative</h3><p>Sagility · Full-time</p><span>Customer communication, structured processes, and practical problem solving.</span></li>
+        <li><time>Jan 2025</time><h3>NDT Technician Intern</h3><p>Cifra Inc.</p><span>Visual inspection, liquid penetrant testing, magnetic particle inspection, and quality procedures.</span></li>
+        <li><time>Aug 2019 — Oct 2023</time><h3>Bachelor’s degree, Non-Destructive Testing</h3><p>Technological University of the Philippines</p><span>Technical foundation in inspection methods, radiation safety, ultrasonic testing, and quality assurance.</span></li>
+      </ol>
     </div>
-    <a href="/projects" class="text-link">View all projects →</a>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div><p class="eyebrow">Let’s connect</p><h2 id="contact-title">Looking for someone who can turn an idea into a working product?</h2><p>I’m open to junior web opportunities, collaborations, and freelance projects.</p></div>
+      <div class="contact-actions">
+        <a class="contact-primary" href="mailto:esmaeltuma4@gmail.com"><span>Email</span><strong>esmaeltuma4@gmail.com</strong><i aria-hidden="true">↗</i></a>
+        <a href="https://www.linkedin.com/in/esmael-tuma-6584802a0/" target="_blank" rel="noreferrer"><span>Profile</span><strong>LinkedIn</strong><i aria-hidden="true">↗</i></a>
+        <a href="https://github.com/AceUno14" target="_blank" rel="noreferrer"><span>Code</span><strong>GitHub</strong><i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
   </section>
 </Layout>
 
+<script>
+  document.querySelector('#print-resume')?.addEventListener('click', () => window.print());
+</script>
+
 <style>
-  .hero {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid rgba(10,10,10,0.08);
-  }
+  .hero { min-height: calc(100svh - 4.75rem); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(20rem, .72fr); align-items: center; gap: clamp(3rem, 8vw, 7rem); padding-block: clamp(4rem, 8vw, 7rem); }
+  .hero h1 { margin-top: 1.05rem; font-size: clamp(5rem, 10vw, 9.2rem); }
+  .hero h1 em { color: var(--accent); font-weight: 500; }
+  .hero-summary { max-width: 43rem; margin-top: 2rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.22rem); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 2rem 4rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .hero-meta dt { color: var(--muted); font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .hero-meta dd { margin-top: .2rem; font-size: .86rem; font-weight: 700; }
+  .hero-portrait { position: relative; padding: 1rem 0 0 1rem; }
+  .hero-portrait::before { content: ""; position: absolute; inset: 0 2.5rem 3.5rem 0; border: 1px solid var(--accent); }
+  .hero-portrait img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.82) contrast(1.02); }
+  .portrait-caption { position: relative; width: calc(100% - 2rem); margin: -2.6rem 0 0 2rem; padding: 1rem 1.1rem; background: var(--paper); box-shadow: 0 12px 35px rgba(23,35,59,.1); }
+  .portrait-caption span, .portrait-caption strong { display: block; }
+  .portrait-caption span { color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+  .portrait-caption strong { margin-top: .15rem; font-family: var(--display); font-size: 1.05rem; font-weight: 500; }
+  .capability-index { border-block: 1px solid var(--line); background: var(--paper); }
+  .capability-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .capability-grid > div { min-height: 8.5rem; padding: 1.5rem; border-left: 1px solid var(--line); }
+  .capability-grid > div:last-child { border-right: 1px solid var(--line); }
+  .capability-grid span { color: var(--accent); font-size: .65rem; font-weight: 700; }
+  .capability-grid strong, .capability-grid small { display: block; }
+  .capability-grid strong { margin-top: 1.15rem; font-family: var(--display); font-size: 1.15rem; font-weight: 500; }
+  .capability-grid small { margin-top: .25rem; color: var(--muted); font-size: .72rem; }
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 4rem; }
+  .project-card { background: var(--paper); border: 1px solid var(--line); }
+  .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr .8fr; }
+  .project-visual { min-height: 20rem; overflow: hidden; background: var(--navy-soft); }
+  .project-visual img { width: 100%; height: 100%; min-height: 20rem; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 420ms ease; }
+  .project-card:hover .project-visual img { transform: scale(1.015); }
+  .project-copy { padding: clamp(1.6rem, 4vw, 2.6rem); }
+  .project-type { color: var(--accent); font-size: .66rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+  .project-copy h3 { margin-top: .65rem; font-size: clamp(2.2rem, 4vw, 3.7rem); }
+  .project-description { margin-top: 1.15rem; color: var(--muted); }
+  .project-contribution { margin-top: 1rem; color: var(--muted); font-size: .82rem; }
+  .project-contribution strong { display: block; margin-bottom: .2rem; color: var(--ink); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin-top: 1.4rem; list-style: none; }
+  .tag-list li { padding: .3rem .52rem; background: var(--canvas); color: var(--muted); font-size: .62rem; font-weight: 650; }
+  .project-link, .project-state { display: inline-block; margin-top: 1.6rem; font-size: .74rem; font-weight: 750; }
+  .project-link { padding-bottom: .15rem; border-bottom: 1px solid var(--accent); }
+  .project-state { color: var(--muted); }
+  .services { background: var(--paper); }
+  .services-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(4rem, 10vw, 9rem); }
+  .services-intro h2 { max-width: 12ch; margin-top: .9rem; font-size: clamp(2.8rem, 5.5vw, 5rem); }
+  .services-intro > p:last-child { max-width: 36rem; margin-top: 1.5rem; color: var(--muted); }
+  .service-list { border-top: 1px solid var(--ink); }
+  .service-list article { padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  .service-list h3 { font-size: 1.55rem; }
+  .service-list p { max-width: 38rem; margin-top: .55rem; color: var(--muted); font-size: .88rem; }
+  .process-list { display: grid; grid-template-columns: repeat(5, 1fr); padding: 0; margin-top: 4rem; list-style: none; border-top: 1px solid var(--ink); }
+  .process-list li { padding: 1.6rem 1.2rem 1rem 0; border-right: 1px solid var(--line); }
+  .process-list span { color: var(--accent); font-size: .65rem; font-weight: 750; }
+  .process-list h3 { margin-top: 2.5rem; font-size: 1.6rem; }
+  .process-list p { margin-top: .75rem; color: var(--muted); font-size: .78rem; }
+  .toolkit { background: var(--ink); color: white; }
+  .toolkit-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(4rem, 9vw, 8rem); }
+  .toolkit h2 { max-width: 11ch; margin-top: .9rem; font-size: clamp(2.8rem, 5vw, 4.8rem); }
+  .toolkit-grid > div > p:last-child { max-width: 32rem; margin-top: 1.4rem; color: #b6bec8; }
+  .toolkit .eyebrow { color: #7eb9b2; }
+  .tool-list { border-top: 1px solid rgba(255,255,255,.4); }
+  .tool-list div { display: grid; grid-template-columns: minmax(10rem, .6fr) 1.4fr; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .tool-list dt { color: #7eb9b2; font-size: .65rem; font-weight: 700; text-transform: uppercase; }
+  .tool-list dd { color: #e7eaf0; font-size: .88rem; }
+  .background-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(23rem, 1fr); gap: clamp(4rem, 9vw, 8rem); }
+  .about-copy h2 { max-width: 11ch; margin-top: .9rem; font-size: clamp(2.9rem, 5.6vw, 5.2rem); }
+  .about-copy > p:not(.eyebrow) { max-width: 38rem; margin-top: 1.35rem; color: var(--muted); }
+  .about-copy .button { margin-top: 2rem; }
+  .timeline { padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .timeline li { position: relative; padding: 1.7rem 0 1.9rem 1.8rem; border-bottom: 1px solid var(--line); }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 2.1rem; width: .48rem; height: .48rem; border-radius: 50%; background: var(--accent); }
+  .timeline time { color: var(--accent); font-size: .64rem; font-weight: 700; text-transform: uppercase; }
+  .timeline h3 { margin-top: .5rem; font-size: 1.45rem; }
+  .timeline p { margin-top: .2rem; font-size: .82rem; font-weight: 700; }
+  .timeline span { display: block; margin-top: .65rem; color: var(--muted); font-size: .8rem; }
+  .contact { padding-block: clamp(5.5rem, 10vw, 9rem); background: var(--accent); color: white; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, .85fr); gap: clamp(4rem, 9vw, 8rem); align-items: end; }
+  .contact .eyebrow { color: #cfe3e0; }
+  .contact h2 { max-width: 12ch; margin-top: .9rem; font-size: clamp(3rem, 6vw, 5.7rem); }
+  .contact-grid > div > p:last-child { max-width: 34rem; margin-top: 1.4rem; color: #d7e7e5; }
+  .contact-actions { border-top: 1px solid rgba(255,255,255,.65); }
+  .contact-actions a { display: grid; grid-template-columns: 5rem 1fr auto; gap: 1rem; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid rgba(255,255,255,.25); transition: padding 160ms ease; }
+  .contact-actions a:hover { padding-inline: .5rem; }
+  .contact-actions span { color: #cfe3e0; font-size: .64rem; text-transform: uppercase; }
+  .contact-actions strong { min-width: 0; overflow-wrap: anywhere; font-size: .85rem; }
+  .contact-actions i { font-style: normal; }
 
-  .hero-title {
-    font-size: clamp(2.5rem, 6.5vw, 5.25rem);
-    margin-top: 0.5rem;
-    max-width: 18ch;
-    letter-spacing: 0;
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-portrait { max-width: 31rem; }
+    .capability-grid { grid-template-columns: 1fr 1fr; }
+    .capability-grid > div { border-bottom: 1px solid var(--line); }
+    .project-card.featured { display: block; }
+    .services-grid, .toolkit-grid, .background-grid, .contact-grid { grid-template-columns: 1fr; }
+    .process-list { grid-template-columns: 1fr 1fr; }
   }
-
-  .hero-sub {
-    max-width: 46ch;
-    margin-top: 1.5rem;
-    font-size: 1.1rem;
-    color: rgba(10,10,10,0.7);
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    margin-top: 2.25rem;
-    flex-wrap: wrap;
-  }
-
-  .about-preview {
-    padding: var(--space-xl) var(--space-md);
-    border-bottom: 1px solid rgba(10,10,10,0.08);
-  }
-
-  .about-preview-grid {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: var(--space-lg);
-    align-items: start;
-  }
-
-  .about-photo {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border: 1px solid rgba(10,10,10,0.1);
-    filter: grayscale(100%);
-    transition: filter 0.25s ease;
-  }
-
-  .about-photo:hover {
-    filter: grayscale(0%);
-  }
-  .about-copy h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    margin-top: 0.5rem;
-    max-width: 20ch;
-  }
-
-  .about-copy p:not(.eyebrow) {
-    margin-top: 1.25rem;
-    max-width: 55ch;
-    color: rgba(10,10,10,0.75);
-  }
-
-  .text-link {
-    display: inline-block;
-    margin-top: 1.5rem;
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 0.95rem;
-    border-bottom: 2px solid var(--red);
-    padding-bottom: 2px;
-  }
-
-  .text-link:hover {
-    color: var(--red);
-  }
-
-  .projects-preview {
-    padding: var(--space-xl) var(--space-md);
-  }
-
-  .projects-preview-header h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    margin-top: 0.5rem;
-  }
-
-  .projects-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(10,10,10,0.1);
-    margin-top: 2rem;
-    border: 1px solid rgba(10,10,10,0.1);
-  }
-
-  .preview-card {
-    background: var(--white);
-    padding: 2rem 1.5rem;
-    transition: background 0.15s ease;
-  }
-
-  .preview-card:hover {
-    background: rgba(10,10,10,0.02);
-  }
-
-  .preview-card:hover h3 {
-    color: var(--red);
-  }
-
-  .preview-tag {
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
-    color: rgba(10,10,10,0.45);
-  }
-
-  .preview-card h3 {
-    font-size: 1.3rem;
-    margin-top: 0.75rem;
-    transition: color 0.15s ease;
-  }
-
-  @media (max-width: 720px) {
-    .about-preview-grid { grid-template-columns: 1fr; }
-    .about-photo { max-width: 180px; }
-    .projects-preview-grid { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: clamp(4.2rem, 21vw, 6rem); }
+    .hero-actions .button { width: 100%; }
+    .capability-grid, .project-grid, .process-list { grid-template-columns: 1fr; }
+    .capability-grid > div { min-height: 0; border-right: 1px solid var(--line); }
+    .project-card.featured { grid-column: auto; }
+    .project-visual, .project-visual img { min-height: 15rem; }
+    .tool-list div { grid-template-columns: 1fr; gap: .45rem; }
+    .contact-actions a { grid-template-columns: 4rem 1fr auto; }
   }
 </style>
