@@ -1,117 +1,64 @@
 ---
 import '../styles/global.css';
 
-interface Props {
-  title: string;
-  description?: string;
-}
-
-const { title, description = "Esmael Tuma — personal site and weekly newsletter." } = Astro.props;
+interface Props { title?: string; description?: string; }
+const {
+  title = 'Esmael Tuma — Vibe Coder & AI-Assisted Web Builder',
+  description = 'Esmael Tuma plans, builds, tests, and deploys practical websites and digital products with an AI-assisted workflow.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://esmael-tuma.netlify.app');
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400&f[]=khand@700&display=swap" rel="stylesheet">
-  <meta name="description" content={description} />
-  <title>{title} · Esmael Tuma</title>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="logo">ESMAEL TUMA</a>
-      <nav class="nav">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/projects">Projects</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <slot />
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2026 Esmael Tuma. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="mailto:hello@example.com">Contact</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#e7ecef" />
+    <meta name="author" content="Esmael Tuma" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://esmael-tuma.netlify.app/images/esmael-tuma-portfolio.png" />
+    <meta property="og:image:alt" content="Esmael Tuma portfolio homepage with the headline Ideas in, products out" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="#top" aria-label="Esmael Tuma, back to top"><span>ET</span><strong>Esmael Tuma</strong></a>
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#work">Work</a><a href="#process">Process</a><a href="#toolkit">Toolkit</a><a href="#background">Background</a>
+        </nav>
+        <a class="header-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
       </div>
-    </div>
-  </footer>
-</body>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-inner"><p>© 2026 Esmael Tuma</p><p>Planned clearly. Built carefully. Shipped.</p></div>
+    </footer>
+  </body>
 </html>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    background: var(--white);
-    border-bottom: 1px solid rgba(10,10,10,0.1);
-    z-index: 10;
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 1.25rem;
-    padding-bottom: 1.25rem;
-  }
-
-  .logo {
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    font-size: 1.15rem;
-  }
-
-  .nav {
-    display: flex;
-    gap: 2rem;
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font-size: 0.95rem;
-  }
-
-  .nav a {
-    position: relative;
-    padding-bottom: 4px;
-  }
-
-  .nav a:hover {
-    color: var(--red);
-  }
-
-  .site-footer {
-    border-top: 1px solid rgba(10,10,10,0.1);
-    margin-top: var(--space-xl);
-  }
-
-  .footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 2rem 0;
-    font-size: 0.85rem;
-    color: rgba(10,10,10,0.6);
-  }
-
-  .footer-links {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .footer-links a:hover {
-    color: var(--red);
-  }
-
-  @media (max-width: 640px) {
-    .header-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
-    .footer-inner { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
-  }
+  .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: var(--ink); color: white; padding: .75rem 1rem; }
+  .skip-link:focus { top: 1rem; }
+  .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 90%, transparent); backdrop-filter: blur(16px); }
+  .header-inner { min-height: 4.75rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; }
+  .wordmark { display: inline-flex; align-items: center; gap: .75rem; width: max-content; }
+  .wordmark span { display: grid; place-items: center; width: 2.05rem; height: 2.05rem; background: var(--ink); color: var(--paper); font-family: var(--utility); font-size: .7rem; }
+  .wordmark strong { font-size: .88rem; }
+  .nav { display: flex; gap: 1.8rem; }
+  .nav a { color: var(--muted); font-size: .78rem; font-weight: 750; }
+  .nav a:hover { color: var(--ink); }
+  .header-cta { justify-self: end; border-bottom: 2px solid var(--signal); font-size: .82rem; font-weight: 800; }
+  .site-footer { border-top: 1px solid var(--line); }
+  .footer-inner { min-height: 6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-family: var(--utility); font-size: .68rem; text-transform: uppercase; }
+  @media (max-width: 820px) { .header-inner { grid-template-columns: 1fr auto; } .nav { display: none; } }
+  @media (max-width: 470px) { .wordmark strong { display: none; } }
 </style>

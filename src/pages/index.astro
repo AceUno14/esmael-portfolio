@@ -2,185 +2,261 @@
 import Layout from '../layouts/Layout.astro';
 
 const projects = [
-  { title: "Placeholder Project One", tag: "Web" },
-  { title: "Placeholder Project Two", tag: "Tool" },
-  { title: "Placeholder Project Three", tag: "Writing" },
+  {
+    title: 'Resume Reviewer',
+    type: 'AI resume analysis tool',
+    image: '/images/resume-reviewer.png',
+    alt: 'Resume Reviewer upload interface and analysis dashboard',
+    description: 'Turns an uploaded résumé and optional job description into structured feedback: scores, strengths, gaps, and specific rewrite suggestions.',
+    outcome: 'Built the full upload-to-analysis flow with privacy-minded handling and automated quality checks.',
+    detail: ['Next.js', 'TypeScript', 'Groq', 'Playwright'],
+  },
+  {
+    title: 'The Lifeline Brew',
+    type: 'Pre-launch café concept',
+    image: '/images/lifeline-brew.png',
+    alt: 'The Lifeline Brew café website homepage',
+    description: 'A warm, responsive digital home for a real neighborhood coffee shop preparing to open in September.',
+    outcome: 'Translated an early business idea into a complete brand-led website with menu, story, gallery, location, and contact sections.',
+    detail: ['Brand direction', 'Responsive UI', 'Astro', 'Netlify'],
+    href: 'https://the-lifeline-brew.netlify.app/',
+  },
+  {
+    title: 'VidPortal',
+    type: 'Video-production client portal',
+    image: '/images/vidportal.png',
+    alt: 'VidPortal secure login interface',
+    description: 'A product platform for agencies and freelancers to manage intake, files, review, timestamped feedback, approvals, and final delivery.',
+    outcome: 'Designed a role-based workflow and full-stack foundation for a complex client collaboration product.',
+    detail: ['Next.js', 'React', 'Prisma', 'PostgreSQL'],
+  },
+];
+
+const process = [
+  ['01', 'Clarify', 'Define the audience, the real problem, and what a successful first release must do.'],
+  ['02', 'Plan', 'Turn the idea into content, screens, data, and small testable milestones before writing code.'],
+  ['03', 'Build', 'Use AI tools as collaborators while I make the product, design, and implementation decisions.'],
+  ['04', 'Verify', 'Check the details with types, linting, automated tests, responsive review, and a production build.'],
+  ['05', 'Ship', 'Version the work in Git, publish through GitHub and Netlify, then improve from real feedback.'],
+];
+
+const toolGroups = [
+  ['AI collaborators', 'Codex · Claude Code'],
+  ['Build environment', 'VS Code · Git · GitHub · Netlify'],
+  ['Web development', 'HTML · CSS · JavaScript · TypeScript · React · Next.js · Astro · Tailwind CSS'],
+  ['Product & data', 'APIs · Zod · Prisma · PostgreSQL'],
+  ['Quality checks', 'Playwright · Vitest · ESLint · TypeScript'],
 ];
 ---
-<Layout title="Home">
-  <section class="hero container">
-    <p class="eyebrow">Freelance Vibe Coder</p>
-    <h1 class="hero-title">Your Idea, Shipped in Days Not Months</h1>
-    <p class="hero-sub">
-      I use AI-assisted development to build real, working websites and tools — fast, without cutting corners on quality.
-    </p>
-    <div class="hero-actions">
-      <a href="/about" class="btn">About Me</a>
-      <a href="/projects" class="btn btn-outline">See Projects</a>
+
+<Layout>
+  <div id="top"></div>
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="kicker">Vibe coder · AI-assisted web builder</p>
+      <h1 id="hero-title">Ideas in.<br /><span>Products out.</span></h1>
+      <p class="hero-summary">I’m Esmael Tuma. I turn rough ideas into practical websites and digital products through clear planning, careful building, real testing, and deployment.</p>
+      <div class="hero-actions">
+        <a class="button" href="#work">See the proof <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>Base</dt><dd>Parañaque, Philippines</dd></div>
+        <div><dt>Open to</dt><dd>Junior roles & freelance projects</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-board" aria-label="Esmael Tuma build record">
+      <div class="board-top"><span>BUILD RECORD / ET-26</span><span class="live-dot">Available</span></div>
+      <div class="portrait-frame"><img src="/images/profile.jpg" alt="Esmael Tuma" width="800" height="800" /></div>
+      <div class="build-rail" aria-label="Working method">
+        <span>PLAN</span><i></i><span>BUILD</span><i></i><span>VERIFY</span><i></i><span>SHIP</span>
+      </div>
+      <div class="board-note"><strong>Quality mindset</strong><span>From inspection procedures to software workflows.</span></div>
     </div>
   </section>
 
-  <section class="about-preview container">
-    <div class="about-preview-grid">
-      <img src="/images/profile.jpg" alt="Esmael Tuma" class="about-photo" />
+  <section class="section work container" id="work" aria-labelledby="work-title">
+    <header class="section-heading">
+      <div><p class="kicker">Selected work</p><h2 id="work-title">Built, not imagined.</h2></div>
+      <p>Each project began as an open-ended idea. The work was turning it into a clear, usable product that could be tested and shown.</p>
+    </header>
+
+    <div class="project-list">
+      {projects.map((project) => (
+        <article class="project-card">
+          <div class="project-visual"><img src={project.image} alt={project.alt} loading="lazy" /></div>
+          <div class="project-copy">
+            <p class="project-type">{project.type}</p>
+            <h3>{project.title}</h3>
+            <p class="project-description">{project.description}</p>
+            <p class="project-outcome"><strong>What I worked through:</strong> {project.outcome}</p>
+            <ul class="tag-list" aria-label={`${project.title} tools`}>{project.detail.map((item) => <li>{item}</li>)}</ul>
+            {project.href ? <a class="project-link" href={project.href} target="_blank" rel="noreferrer">View live website <span aria-hidden="true">↗</span></a> : <span class="project-state">Private product build</span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section services container" aria-labelledby="services-title">
+    <div class="services-intro"><p class="kicker">What I build</p><h2 id="services-title">Useful web work with a clear finish line.</h2></div>
+    <div class="service-grid">
+      <article><span>For growing ideas</span><h3>Websites</h3><p>Portfolio sites, landing pages, and small-business websites that communicate clearly and work on every screen.</p></article>
+      <article><span>For repeatable work</span><h3>Web tools</h3><p>Focused tools that turn a manual or confusing task into a more useful digital workflow.</p></article>
+      <article><span>For bigger products</span><h3>Product foundations</h3><p>Dashboards and portal foundations with thoughtful flows, structured data, and room to grow.</p></article>
+    </div>
+  </section>
+
+  <section class="section process" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <header class="section-heading">
+        <div><p class="kicker">Working method</p><h2 id="process-title">A build log, not a magic trick.</h2></div>
+        <p>AI makes development faster. A visible process keeps the result intentional, understandable, and ready to improve.</p>
+      </header>
+      <ol class="process-list">
+        {process.map(([number, title, copy]) => <li><span>{number}</span><h3>{title}</h3><p>{copy}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section toolkit container" id="toolkit" aria-labelledby="toolkit-title">
+    <header class="section-heading">
+      <div><p class="kicker">Toolkit</p><h2 id="toolkit-title">Tools I use to ship.</h2></div>
+      <p>These are tools I have used across my projects—not a wall of logos, but a working setup for moving from plan to production.</p>
+    </header>
+    <dl class="tool-list">{toolGroups.map(([name, tools]) => <div><dt>{name}</dt><dd>{tools}</dd></div>)}</dl>
+  </section>
+
+  <section class="section background" id="background" aria-labelledby="background-title">
+    <div class="container background-grid">
       <div class="about-copy">
-        <p class="eyebrow">About</p>
-        <h2>A short line about who I am</h2>
-        <p>
-          Placeholder paragraph. Replace this with two or three sentences on your background, focus, and what you're working on right now. Keep it tight — the full story lives on the About page.
-        </p>
-        <a href="/about" class="text-link">Read the full story →</a>
+        <p class="kicker">About & background</p>
+        <h2 id="background-title">I bring a quality-checking mindset to product work.</h2>
+        <p>I’m an engineering technology graduate and working professional now building toward a career in AI-assisted web development. My background taught me to follow procedures, notice details, document clearly, and communicate with people under real constraints.</p>
+        <p>That same mindset shapes how I code: define the target, inspect the result, and do not call it finished until it works.</p>
+        <button class="button secondary print-hide" type="button" id="print-resume">Print / save résumé <span aria-hidden="true">↗</span></button>
+      </div>
+      <ol class="timeline">
+        <li><time>Jun 2024 — Present</time><h3>Healthcare Representative</h3><p>Sagility · Full-time</p><span>Customer communication, structured processes, and practical problem solving.</span></li>
+        <li><time>Jan 2025</time><h3>NDT Technician Intern</h3><p>Cifra Inc.</p><span>Visual inspection, liquid penetrant testing, magnetic particle inspection, and quality procedures.</span></li>
+        <li><time>Aug 2019 — Oct 2023</time><h3>Bachelor’s degree, Non-Destructive Testing</h3><p>Technological University of the Philippines</p><span>Technical foundation in inspection methods, radiation safety, ultrasonic testing, and quality assurance.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section contact container" id="contact" aria-labelledby="contact-title">
+    <p class="kicker">Contact</p>
+    <div class="contact-grid">
+      <div><h2 id="contact-title">Have a role, a brief, or just an idea?</h2><p>I’m open to junior web opportunities, collaborations, and freelance projects. Tell me what you are trying to build.</p></div>
+      <div class="contact-actions">
+        <a class="contact-primary" href="mailto:esmaeltuma4@gmail.com">esmaeltuma4@gmail.com <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/esmael-tuma-6584802a0/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/AceUno14" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
-
-  <section class="projects-preview container">
-    <div class="projects-preview-header">
-      <p class="eyebrow">Selected work</p>
-      <h2>Recent projects</h2>
-    </div>
-    <div class="projects-preview-grid">
-      {projects.map((p) => (
-        <a href="/projects" class="preview-card">
-          <span class="preview-tag">{p.tag}</span>
-          <h3>{p.title}</h3>
-        </a>
-      ))}
-    </div>
-    <a href="/projects" class="text-link">View all projects →</a>
-  </section>
 </Layout>
 
+<script>
+  document.querySelector('#print-resume')?.addEventListener('click', () => window.print());
+</script>
+
 <style>
-  .hero {
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid rgba(10,10,10,0.08);
+  .hero { min-height: calc(100svh - 4.75rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .68fr); align-items: center; gap: clamp(3rem, 8vw, 8rem); padding-block: clamp(4rem, 8vw, 7rem); }
+  .hero h1 { margin-top: 1.1rem; font-size: clamp(4rem, 9.5vw, 9rem); text-transform: uppercase; }
+  .hero h1 span { color: var(--blue); }
+  .hero-summary { max-width: 43rem; margin-top: 2rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.22rem); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 2rem 4rem; margin-top: clamp(3rem, 6vw, 4.5rem); }
+  .hero-meta dt { font-family: var(--utility); color: var(--muted); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; }
+  .hero-meta dd { margin-top: .22rem; font-size: .86rem; font-weight: 750; }
+  .hero-board { align-self: center; border: 1px solid var(--ink); background: var(--paper); box-shadow: 14px 14px 0 var(--blue); transform: rotate(1.3deg); }
+  .board-top { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem .8rem; border-bottom: 1px solid var(--line); font-family: var(--utility); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; }
+  .live-dot { display: inline-flex; align-items: center; gap: .35rem; color: #18753b; }
+  .live-dot::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: #22a653; box-shadow: 0 0 0 4px rgba(34,166,83,.12); }
+  .portrait-frame { margin: .8rem; overflow: hidden; background: var(--blue-soft); }
+  .portrait-frame img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center; filter: saturate(.78) contrast(1.04); }
+  .build-rail { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr auto; align-items: center; gap: .45rem; padding: .65rem .8rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--utility); font-size: .52rem; font-weight: 700; }
+  .build-rail i { height: 1px; background: var(--signal); }
+  .board-note { display: grid; grid-template-columns: .8fr 1.3fr; gap: 1rem; padding: .8rem; font-size: .65rem; }
+  .board-note strong { font-family: var(--utility); text-transform: uppercase; }
+  .board-note span { color: var(--muted); }
+  .project-list { margin-top: 4rem; border-top: 1px solid var(--ink); }
+  .project-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, .85fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); border-bottom: 1px solid var(--line); align-items: center; }
+  .project-card:nth-child(even) .project-visual { order: 2; }
+  .project-visual { min-height: 24rem; border: 1px solid var(--ink); background: var(--ink); padding: .45rem; overflow: hidden; }
+  .project-visual img { width: 100%; height: 100%; min-height: 23rem; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 500ms cubic-bezier(.2,.8,.2,1); }
+  .project-card:hover .project-visual img { transform: scale(1.018); }
+  .project-type { color: var(--blue); font-family: var(--utility); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .project-copy h3 { margin-top: .6rem; font-size: clamp(2.6rem, 5vw, 4.8rem); text-transform: uppercase; }
+  .project-description { margin-top: 1.4rem; color: var(--muted); font-size: 1.04rem; }
+  .project-outcome { margin-top: 1rem; color: var(--muted); font-size: .84rem; }
+  .project-outcome strong { color: var(--ink); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin-top: 1.4rem; list-style: none; }
+  .tag-list li { border: 1px solid var(--line); padding: .35rem .55rem; font-family: var(--utility); font-size: .58rem; text-transform: uppercase; }
+  .project-link, .project-state { display: inline-block; margin-top: 1.6rem; font-size: .76rem; font-weight: 800; }
+  .project-link { border-bottom: 2px solid var(--signal); }
+  .project-state { color: var(--muted); font-family: var(--utility); text-transform: uppercase; }
+  .services { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(3rem, 8vw, 8rem); }
+  .services-intro h2 { max-width: 10ch; margin-top: 1rem; font-size: clamp(2.7rem, 5vw, 5rem); text-transform: uppercase; }
+  .service-grid { border-top: 1px solid var(--ink); }
+  .service-grid article { display: grid; grid-template-columns: 8rem 10rem 1fr; gap: 1.5rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .service-grid span { color: var(--blue); font-family: var(--utility); font-size: .58rem; text-transform: uppercase; }
+  .service-grid h3 { font-size: 1.55rem; text-transform: uppercase; }
+  .service-grid p { color: var(--muted); font-size: .86rem; }
+  .process { background: var(--ink); color: var(--paper); }
+  .process .kicker { color: #82a5ff; }
+  .process .section-heading > p { color: #aab6bd; }
+  .process-list { display: grid; grid-template-columns: repeat(5, 1fr); padding: 0; margin-top: 4rem; list-style: none; border-top: 1px solid rgba(255,255,255,.28); }
+  .process-list li { position: relative; padding: 2rem 1.3rem 1rem 0; border-right: 1px solid rgba(255,255,255,.16); }
+  .process-list li::before { content: ""; position: absolute; top: -.4rem; left: 0; width: .75rem; height: .75rem; background: var(--signal); }
+  .process-list span { color: #84939b; font-family: var(--utility); font-size: .62rem; }
+  .process-list h3 { margin-top: 3rem; font-size: 2rem; text-transform: uppercase; }
+  .process-list p { margin-top: .9rem; color: #aab6bd; font-size: .8rem; }
+  .tool-list { margin-top: 4rem; border-top: 1px solid var(--ink); }
+  .tool-list div { display: grid; grid-template-columns: minmax(12rem, .6fr) 1.4fr; gap: 2rem; padding: 1.45rem 0; border-bottom: 1px solid var(--line); }
+  .tool-list dt { color: var(--blue); font-family: var(--utility); font-size: .66rem; font-weight: 700; text-transform: uppercase; }
+  .tool-list dd { font-family: var(--display); font-size: clamp(1.25rem, 2.5vw, 2rem); font-weight: 700; letter-spacing: -.02em; }
+  .background { background: var(--paper); }
+  .background-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(24rem, 1fr); gap: clamp(4rem, 9vw, 9rem); }
+  .about-copy h2 { margin-top: 1rem; font-size: clamp(3rem, 6vw, 5.5rem); text-transform: uppercase; }
+  .about-copy > p:not(.kicker) { max-width: 38rem; margin-top: 1.4rem; color: var(--muted); }
+  .about-copy .button { margin-top: 2rem; }
+  .timeline { padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .timeline li { position: relative; padding: 1.8rem 1rem 2rem 2.2rem; border-bottom: 1px solid var(--line); }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 2.25rem; width: .65rem; height: .65rem; background: var(--blue); }
+  .timeline time { color: var(--blue); font-family: var(--utility); font-size: .62rem; text-transform: uppercase; }
+  .timeline h3 { margin-top: .6rem; font-size: 1.55rem; letter-spacing: -.025em; }
+  .timeline p { margin-top: .25rem; font-size: .84rem; font-weight: 750; }
+  .timeline span { display: block; margin-top: .8rem; color: var(--muted); font-size: .8rem; }
+  .contact { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); gap: clamp(3rem, 9vw, 9rem); align-items: end; margin-top: 1.2rem; }
+  .contact h2 { max-width: 11ch; font-size: clamp(3.6rem, 7.5vw, 7.2rem); text-transform: uppercase; }
+  .contact-grid > div > p { max-width: 38rem; margin-top: 1.5rem; color: var(--muted); }
+  .contact-actions { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+  .contact-actions a { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-weight: 750; }
+  .contact-actions a:hover { color: var(--blue); }
+  .contact-primary { font-family: var(--utility); font-size: clamp(.72rem, 1.5vw, .9rem); }
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-board { max-width: 32rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-card:nth-child(even) .project-visual { order: 0; }
+    .services { grid-template-columns: 1fr; }
+    .process-list { grid-template-columns: 1fr 1fr; }
+    .background-grid, .contact-grid { grid-template-columns: 1fr; }
   }
-
-  .hero-title {
-    font-size: clamp(2.5rem, 6.5vw, 5.25rem);
-    margin-top: 0.5rem;
-    max-width: 18ch;
-    letter-spacing: 0;
-  }
-
-  .hero-sub {
-    max-width: 46ch;
-    margin-top: 1.5rem;
-    font-size: 1.1rem;
-    color: rgba(10,10,10,0.7);
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    margin-top: 2.25rem;
-    flex-wrap: wrap;
-  }
-
-  .about-preview {
-    padding: var(--space-xl) var(--space-md);
-    border-bottom: 1px solid rgba(10,10,10,0.08);
-  }
-
-  .about-preview-grid {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: var(--space-lg);
-    align-items: start;
-  }
-
-  .about-photo {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border: 1px solid rgba(10,10,10,0.1);
-    filter: grayscale(100%);
-    transition: filter 0.25s ease;
-  }
-
-  .about-photo:hover {
-    filter: grayscale(0%);
-  }
-  .about-copy h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    margin-top: 0.5rem;
-    max-width: 20ch;
-  }
-
-  .about-copy p:not(.eyebrow) {
-    margin-top: 1.25rem;
-    max-width: 55ch;
-    color: rgba(10,10,10,0.75);
-  }
-
-  .text-link {
-    display: inline-block;
-    margin-top: 1.5rem;
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 0.95rem;
-    border-bottom: 2px solid var(--red);
-    padding-bottom: 2px;
-  }
-
-  .text-link:hover {
-    color: var(--red);
-  }
-
-  .projects-preview {
-    padding: var(--space-xl) var(--space-md);
-  }
-
-  .projects-preview-header h2 {
-    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-    margin-top: 0.5rem;
-  }
-
-  .projects-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(10,10,10,0.1);
-    margin-top: 2rem;
-    border: 1px solid rgba(10,10,10,0.1);
-  }
-
-  .preview-card {
-    background: var(--white);
-    padding: 2rem 1.5rem;
-    transition: background 0.15s ease;
-  }
-
-  .preview-card:hover {
-    background: rgba(10,10,10,0.02);
-  }
-
-  .preview-card:hover h3 {
-    color: var(--red);
-  }
-
-  .preview-tag {
-    font-family: 'Khand', sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
-    color: rgba(10,10,10,0.45);
-  }
-
-  .preview-card h3 {
-    font-size: 1.3rem;
-    margin-top: 0.75rem;
-    transition: color 0.15s ease;
-  }
-
-  @media (max-width: 720px) {
-    .about-preview-grid { grid-template-columns: 1fr; }
-    .about-photo { max-width: 180px; }
-    .projects-preview-grid { grid-template-columns: 1fr; }
+  @media (max-width: 620px) {
+    .hero h1 { font-size: clamp(3.7rem, 20vw, 6rem); }
+    .hero-actions .button { width: 100%; }
+    .hero-board { box-shadow: 8px 8px 0 var(--blue); }
+    .project-visual { min-height: 16rem; }
+    .project-visual img { min-height: 15rem; }
+    .service-grid article { grid-template-columns: 1fr; gap: .45rem; }
+    .process-list { grid-template-columns: 1fr; }
+    .process-list h3 { margin-top: 1.5rem; }
+    .tool-list div { grid-template-columns: 1fr; gap: .6rem; }
+    .board-note { grid-template-columns: 1fr; }
   }
 </style>
